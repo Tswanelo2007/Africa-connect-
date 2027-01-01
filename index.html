@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071326">
+<title>Africa Connect — One Africa. Endless Possibilities.</title>
+<style>
+:root{--bg:#071326;--panel:#10213b;--panel2:#142945;--text:#f5f7fb;--muted:#a9b8cc;--green:#16c784;--gold:#ffc83d;--line:rgba(255,255,255,.11)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 85% 0%,#173b50 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:18px 16px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.6px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#17c987,#087a58);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px #0b9a6b44}
+.brand span:last-child{color:var(--gold)}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted);font-size:11px}
+.hero{padding:25px 20px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#173b50,#10213b 68%);position:relative;overflow:hidden}
+.hero:after{content:"🌍";position:absolute;font-size:112px;right:-7px;top:12px;opacity:.13;transform:rotate(-15deg)}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:34px;line-height:1.08;letter-spacing:-1.3px;margin:12px 0}
+h1 em{font-style:normal;color:var(--gold)}
+p{color:var(--muted);line-height:1.55;margin:0}
+.hero p{max-width:280px;font-size:14px}
+.primary{border:0;border-radius:14px;background:linear-gradient(90deg,#18c987,#0da875);color:#042116;font-weight:850;padding:15px 18px;width:100%;margin-top:22px;box-shadow:0 10px 25px #0aa87533}
+.section-title{font-size:19px;margin:25px 0 12px;letter-spacing:-.4px}
+.cards{display:grid;gap:12px}
+.destination{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,var(--panel2),var(--panel));padding:17px;display:flex;gap:14px;align-items:center;text-align:left;color:var(--text);width:100%;transition:transform .15s,border-color .15s}
+.destination:active{transform:scale(.985)}
+.dest-icon{width:54px;height:54px;flex:0 0 54px;border-radius:17px;display:grid;place-items:center;font-size:26px;background:#ffffff12}
+.destination h3{font-size:16px;margin:0 0 4px}
+.destination p{font-size:12px}
+.arrow{margin-left:auto;color:var(--green);font-size:22px}
+.note{font-size:11px;color:var(--muted);text-align:center;margin:22px 8px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#08172bed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:5}
+.nav-btn{border:0;background:transparent;color:var(--muted);padding:8px 3px;border-radius:12px;font-size:11px;font-weight:700}
+.nav-btn span{display:block;font-size:20px;margin-bottom:3px}
+.nav-btn.active{color:var(--green);background:#16c78412}
+.page{display:none}
+.page.active{display:block}
+.subhero{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#173b50,#10213b);margin-bottom:15px}
+.subhero h2{font-size:26px;margin:8px 0}
+.info-card{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);margin:10px 0}
+.info-card h3{margin:0 0 6px;font-size:15px}
+.info-card p{font-size:13px}
+.tag{display:inline-block;border-radius:99px;background:#16c78418;color:#6be6b1;padding:6px 9px;font-size:10px;font-weight:800;margin:4px 4px 0 0}
+.secondary{border:1px solid var(--line);border-radius:13px;background:#ffffff0b;color:var(--text);padding:12px 15px;font-weight:700;width:100%;margin-top:12px}
+.welcome{position:fixed;inset:0;background:radial-gradient(circle at 85% 10%,#17455a,transparent 40%),#071326;z-index:10;display:flex;align-items:center;justify-content:center;padding:22px}
+.welcome-card{width:min(430px,100%);border:1px solid var(--line);border-radius:28px;padding:26px 22px;background:#10213bee;box-shadow:0 25px 80px #0007}
+.welcome-card .logo{width:58px;height:58px;font-size:29px;border-radius:19px}
+.welcome-card h1{font-size:37px;margin-top:22px}
+.age-check{display:flex;align-items:flex-start;gap:10px;margin-top:22px;color:var(--muted);font-size:13px;line-height:1.45}
+.age-check input{width:19px;height:19px;accent-color:var(--green);flex:0 0 auto}
+.primary:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.small{font-size:10px;color:var(--muted);margin-top:15px;text-align:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:calc(100% - 32px);max-width:440px;background:#203751;color:white;border:1px solid var(--line);padding:14px 16px;border-radius:14px;font-size:13px;display:none;z-index:20;box-shadow:0 10px 30px #0006}
+.toast.show{display:block}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:20px;padding:4px;border-radius:13px;background:#071326}
+.auth-tab{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:11px 7px;font-weight:750;font-size:12px}
+.auth-tab.active{background:#1a3850;color:var(--green)}
+.auth-input{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:#0b1b30;color:var(--text);padding:12px;font:inherit;font-size:14px;min-height:44px}
+.auth-input::placeholder{color:#8192a9}
+.auth-message{display:none;margin-top:13px;padding:12px;border:1px solid #ffc83d55;border-radius:12px;background:#ffc83d12;color:#ffe6a0;font-size:12px;line-height:1.45}
+.auth-message.show{display:block}
+@media(min-width:600px){body{padding:24px 0}.app{border:1px solid var(--line);border-radius:28px;min-height:850px;background:#09182b}.bottom-nav{bottom:24px;border:1px solid var(--line);border-radius:0 0 25px 25px}}
+
+.connect-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.choice-btn{border:1px solid var(--line);border-radius:16px;background:#ffffff0b;color:var(--text);padding:15px 10px;text-align:left;min-height:105px}
+.choice-btn strong{display:block;margin:8px 0 4px;font-size:14px}
+.choice-btn small{color:var(--muted);line-height:1.35;display:block}
+.choice-btn.selected{border-color:var(--green);background:#16c78418;box-shadow:inset 0 0 0 1px #16c78455}
+.field-label{display:block;color:var(--muted);font-size:12px;font-weight:750;margin:16px 0 8px}
+.select-field{width:100%;border:1px solid var(--line);border-radius:12px;background:#0b1b30;color:var(--text);padding:12px;font:inherit}
+.preference-row{display:flex;flex-wrap:wrap;gap:8px}
+.preference{border:1px solid var(--line);border-radius:99px;background:#ffffff0b;color:var(--text);padding:9px 12px;font-size:12px}
+.preference.selected{border-color:var(--green);background:#16c78418;color:#8df0c5}
+.connect-status{display:none;margin-top:14px;padding:14px;border:1px solid #ffc83d55;border-radius:14px;background:#ffc83d12;color:#ffe6a0;font-size:13px;line-height:1.5}
+.connect-status.show{display:block}
+.connect-status strong{display:block;margin-bottom:4px;color:#ffdb75}
+
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="brand"><div class="logo">🌍</div><div>Africa <span>Connect</span></div></div>
+    <div class="eyebrow" style="margin-top:22px">One Africa. Endless possibilities.</div>
+    <h1>Welcome.<br><em>Let's connect.</em></h1>
+    <p>Create an account to meet people, explore opportunities and discover Africa.</p>
+    <div class="auth-tabs" role="tablist" aria-label="Account access">
+      <button class="auth-tab active" type="button" id="registerTab" aria-selected="true">Create account</button>
+      <button class="auth-tab" type="button" id="signinTab" aria-selected="false">Sign in</button>
+    </div>
+    <form id="accountForm">
+      <div id="registerFields">
+        <label class="field-label" for="fullName">Full name</label>
+        <input class="auth-input" id="fullName" name="fullName" autocomplete="name" placeholder="Enter your full name" required>
+        <label class="field-label" for="birthDate">Date of birth</label>
+        <input class="auth-input" id="birthDate" name="birthDate" type="date" required>
+        <label class="field-label" for="regCountry">Country</label>
+        <select class="auth-input" id="regCountry" name="country" required>
+          <option value="">Choose your country</option>
+          <option>South Africa</option><option>Nigeria</option><option>Kenya</option><option>Ghana</option><option>Tanzania</option><option>Lesotho</option>
+        </select>
+      </div>
+      <label class="field-label" for="accountEmail">Email address</label>
+      <input class="auth-input" id="accountEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="field-label" for="accountPassword">Password</label>
+      <input class="auth-input" id="accountPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+      <label class="age-check" id="termsCheck"><input type="checkbox" id="ageConfirm" required><span>I confirm that I am 18 or older and agree to the Terms and Privacy Policy.</span></label>
+      <button class="primary" id="accountSubmit" type="submit">CREATE ACCOUNT →</button>
+    </form>
+    <div class="small">Prototype preview · Secure account registration is not connected yet.</div>
+    <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+    <section id="verificationPanel" class="info-card" hidden aria-live="polite" style="margin-top:18px">
+      <div style="font-size:32px;text-align:center">✉️</div>
+      <h3 style="text-align:center;margin-top:8px">Verify your email</h3>
+      <p style="text-align:center">We've prepared the next step for <strong id="verificationEmail" style="color:var(--text)"></strong>.</p>
+      <p style="margin-top:12px">In the real app, Africa Connect will send a secure verification link to this address. You must open that link before you can sign in.</p>
+      <div class="auth-message show" style="margin-top:14px">Demo only: no email has actually been sent and no account has been created yet. Email verification will work once we connect the secure account service.</div>
+      <button class="secondary" type="button" id="backToSignIn">BACK TO SIGN IN</button>
+    </section>
+  </div>
+</div>
+
+<main class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">🌍</div><div>Africa <span>Connect</span></div></div>
+    <div class="pill">18+ · FREE</div>
+  </header>
+
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="eyebrow">Welcome to your Africa</div>
+      <h1>One Africa.<br><em>Endless possibilities.</em></h1>
+      <p>Meet people, discover opportunities and explore the communities that make our continent unique.</p>
+    </div>
+    <h2 class="section-title">Where would you like to go?</h2>
+    <div class="cards">
+      <button class="destination" data-go="connect">
+        <div class="dest-icon">🤝</div><div><h3>Connect</h3><p>Meet people across Africa.</p></div><div class="arrow">›</div>
+      </button>
+      <button class="destination" data-go="opportunities">
+        <div class="dest-icon">💡</div><div><h3>Opportunities</h3><p>Explore ideas, careers and business.</p></div><div class="arrow">›</div>
+      </button>
+      <button class="destination" data-go="discover">
+        <div class="dest-icon">🌍</div><div><h3>Discover Africa</h3><p>Explore countries, languages and cultures.</p></div><div class="arrow">›</div>
+      </button>
+    </div>
+    <p class="note">Built to bring people and possibilities closer together.</p>
+  </section>
+
+  <section class="page" id="connect">
+    <div class="subhero"><div class="eyebrow">Meet beyond borders</div><h2>Connect</h2><p>Discover someone new and share a conversation with another person across Africa.</p></div>
+    <div class="info-card">
+      <h3>Choose how you want to connect</h3>
+      <p>Meet someone new or narrow your search by country and language.</p>
+      <div class="connect-choice">
+        <button class="choice-btn selected" type="button" data-mode="random" aria-pressed="true">
+          <span style="font-size:23px">🎲</span><strong>Random Connect</strong><small>Meet someone available across Africa.</small>
+        </button>
+        <button class="choice-btn" type="button" data-mode="specific" aria-pressed="false">
+          <span style="font-size:23px">🔎</span><strong>Specific Connect</strong><small>Choose a country and language.</small>
+        </button>
+      </div>
+      <div id="specificOptions" hidden>
+        <label class="field-label" for="connectCountry">Choose a country</label>
+        <select class="select-field" id="connectCountry">
+          <option value="Any country">Any country</option>
+          <option value="South Africa">🇿🇦 South Africa</option>
+          <option value="Nigeria">🇳🇬 Nigeria</option>
+          <option value="Kenya">🇰🇪 Kenya</option>
+          <option value="Ghana">🇬🇭 Ghana</option>
+          <option value="Tanzania">🇹🇿 Tanzania</option>
+          <option value="Lesotho">🇱🇸 Lesotho</option>
+        </select>
+        <span class="field-label">Choose language(s)</span>
+        <div class="preference-row" id="languageChoices">
+          <button type="button" class="preference selected" data-language="English" aria-pressed="true">English</button>
+          <button type="button" class="preference" data-language="Sesotho" aria-pressed="false">Sesotho</button>
+          <button type="button" class="preference" data-language="isiZulu" aria-pressed="false">isiZulu</button>
+          <button type="button" class="preference" data-language="Afrikaans" aria-pressed="false">Afrikaans</button>
+        </div>
+      </div>
+      <button class="primary" type="button" id="startConnect">CONTINUE →</button>
+      <div class="connect-status" id="connectStatus" role="status" aria-live="polite">
+        <strong>Your preferences are ready.</strong>
+        This prototype can collect your choices, but it cannot yet find or call another real person. A secure account, matchmaking database and real-time video service must be connected before live connections can work.
+      </div>
+    </div>
+    <div class="info-card"><h3>🔐 Respect comes first</h3><p>Before live connections launch, we must add blocking, reporting, moderation, consent before calls and clear privacy controls.</p></div>
+    <button class="secondary" data-go="home">← Back to home</button>
+  </section>
+
+  <section class="page" id="opportunities">
+    <div class="subhero"><div class="eyebrow">Grow together</div><h2>Opportunities</h2><p>A place to discover ideas and possibilities across the continent.</p></div>
+    <div class="info-card"><h3>🚀 Business & entrepreneurship</h3><p>Discover business ideas, potential partners and inspiring projects.</p></div>
+    <div class="info-card"><h3>🎓 Learning & careers</h3><p>Explore skills, learning communities and career opportunities.</p></div>
+    <span class="tag">EARLY CONCEPT</span>
+    <button class="secondary" data-go="home">← Back to home</button>
+  </section>
+
+  <section class="page" id="discover">
+    <div class="subhero"><div class="eyebrow">Many cultures. One continent.</div><h2>Discover Africa</h2><p>Explore the countries, languages and cultures that make Africa extraordinary.</p></div>
+    <div class="info-card"><h3>🇿🇦 South Africa</h3><p>Our first launch country.</p><span class="tag">LAUNCH COUNTRY 1</span></div>
+    <div class="info-card"><h3>🇳🇬 Nigeria</h3><p>Part of our six-country launch plan.</p><span class="tag">LAUNCH COUNTRY</span></div>
+    <div class="info-card"><h3>🇰🇪 Kenya</h3><p>Part of our six-country launch plan.</p><span class="tag">LAUNCH COUNTRY</span></div>
+    <div class="info-card"><h3>🇬🇭 Ghana</h3><p>Part of our six-country launch plan.</p><span class="tag">LAUNCH COUNTRY</span></div>
+    <div class="info-card"><h3>🇹🇿 Tanzania</h3><p>Part of our six-country launch plan.</p><span class="tag">LAUNCH COUNTRY</span></div>
+    <div class="info-card"><h3>🇱🇸 Lesotho</h3><p>Our second launch country.</p><span class="tag">LAUNCH COUNTRY 2</span></div>
+    <p class="note">Our first six countries are South Africa, Nigeria, Kenya, Ghana, Tanzania and Lesotho. We can expand to more African countries as the platform grows.</p>
+    <button class="secondary" data-go="home">← Back to home</button>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="nav-btn active" data-go="home"><span>⌂</span>Home</button>
+  <button class="nav-btn" data-go="connect"><span>🤝</span>Connect</button>
+  <button class="nav-btn" data-go="discover"><span>🌍</span>Discover</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const welcome=document.getElementById('welcome');
+const accountForm=document.getElementById('accountForm');
+const registerTab=document.getElementById('registerTab');
+const signinTab=document.getElementById('signinTab');
+const registerFields=document.getElementById('registerFields');
+const termsCheck=document.getElementById('termsCheck');
+const accountSubmit=document.getElementById('accountSubmit');
+const authMessage=document.getElementById('authMessage');
+let accountMode='register';
+function setAccountMode(mode){
+  accountMode=mode;
+  const registering=mode==='register';
+  registerFields.hidden=!registering;
+  termsCheck.hidden=!registering;
+  document.getElementById('fullName').required=registering;
+  document.getElementById('birthDate').required=registering;
+  document.getElementById('regCountry').required=registering;
+  document.getElementById('ageConfirm').required=registering;
+  document.getElementById('accountPassword').autocomplete=registering?'new-password':'current-password';
+  registerTab.classList.toggle('active',registering);
+  signinTab.classList.toggle('active',!registering);
+  registerTab.setAttribute('aria-selected',String(registering));
+  signinTab.setAttribute('aria-selected',String(!registering));
+  accountSubmit.textContent=registering?'CREATE ACCOUNT →':'SIGN IN →';
+  authMessage.classList.remove('show');
+}
+registerTab.addEventListener('click',()=>setAccountMode('register'));
+signinTab.addEventListener('click',()=>setAccountMode('signin'));
+accountForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(accountMode==='register'){
+    const dob=new Date(document.getElementById('birthDate').value+'T00:00:00');
+    const today=new Date();
+    let age=today.getFullYear()-dob.getFullYear();
+    const monthDiff=today.getMonth()-dob.getMonth();
+    if(monthDiff<0||(monthDiff===0&&today.getDate()<dob.getDate()))age--;
+    if(!Number.isFinite(dob.getTime())||age<18){
+      authMessage.textContent='You must be at least 18 years old to continue.';
+      authMessage.classList.add('show');
+    }else{
+      document.getElementById('verificationEmail').textContent=document.getElementById('accountEmail').value;
+      document.getElementById('verificationPanel').hidden=false;
+      accountForm.hidden=true;
+      document.querySelector('.auth-tabs').hidden=true;
+      authMessage.classList.remove('show');
+    }
+  }else{
+    authMessage.textContent='Sign-in screen preview. Secure login and account lookup are not connected yet.';
+    authMessage.classList.add('show');
+  }
+});
+document.getElementById('backToSignIn').addEventListener('click',()=>{
+  document.getElementById('verificationPanel').hidden=true;
+  accountForm.hidden=false;
+  document.querySelector('.auth-tabs').hidden=false;
+  setAccountMode('signin');
+});
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
+  document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.classList.contains('nav-btn')&&b.dataset.go===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+
+const modeButtons=document.querySelectorAll('[data-mode]');
+const specificOptions=document.getElementById('specificOptions');
+const connectStatus=document.getElementById('connectStatus');
+let connectMode='random';
+modeButtons.forEach(button=>button.addEventListener('click',()=>{
+  connectMode=button.dataset.mode;
+  modeButtons.forEach(item=>{
+    const selected=item===button;
+    item.classList.toggle('selected',selected);
+    item.setAttribute('aria-pressed',String(selected));
+  });
+  specificOptions.hidden=connectMode!=='specific';
+  connectStatus.classList.remove('show');
+}));
+document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{
+  const selected=button.classList.toggle('selected');
+  button.setAttribute('aria-pressed',String(selected));
+}));
+document.getElementById('startConnect').addEventListener('click',()=>{
+  const selectedLanguages=[...document.querySelectorAll('[data-language].selected')].map(b=>b.dataset.language);
+  if(connectMode==='specific' && selectedLanguages.length===0){
+    connectStatus.innerHTML='<strong>Please choose at least one language.</strong>Select a language so we can prepare your search preferences.';
+  }else{
+    const country=document.getElementById('connectCountry').value;
+    const details=connectMode==='random'?'Random Connect selected.':'Specific Connect selected: '+country+' · '+selectedLanguages.join(', ')+'.';
+    connectStatus.innerHTML='<strong>'+details+'</strong>Your preferences are ready. This prototype can collect your choices, but it cannot yet find or call another real person. A secure account, matchmaking database and real-time video service must be connected before live connections can work.';
+  }
+  connectStatus.classList.add('show');
+});
+
+</script>
+</body>
+</html>
