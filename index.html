@@ -250,35 +250,103 @@ function setAccountMode(mode){
 }
 registerTab.addEventListener('click',()=>setAccountMode('register'));
 signinTab.addEventListener('click',()=>setAccountMode('signin'));
-accountForm.addEventListener('submit',event=>{
+
+const supabaseClient = window.supabase.createClient(
+  'https://pjqsveyncpahfotidqgf.supabase.co',
+  'sb_publishable_fRyO_8qgmCkEeVi94f6SIQ_mcBzqy_G'
+);
+
+accountForm.addEventListener('submit', async event => {
   event.preventDefault();
-  if(accountMode==='register'){
-    const dob=new Date(document.getElementById('birthDate').value+'T00:00:00');
-    const today=new Date();
-    let age=today.getFullYear()-dob.getFullYear();
-    const monthDiff=today.getMonth()-dob.getMonth();
-    if(monthDiff<0||(monthDiff===0&&today.getDate()<dob.getDate()))age--;
-    if(!Number.isFinite(dob.getTime())||age<18){
-      authMessage.textContent='You must be at least 18 years old to continue.';
-      authMessage.classList.add('show');
-    }else{
-      document.getElementById('verificationEmail').textContent=document.getElementById('accountEmail').value;
-      document.getElementById('verificationPanel').hidden=false;
-      accountForm.hidden=true;
-      document.querySelector('.auth-tabs').hidden=true;
+
+  accountSubmit.disabled = true;
+  authMessage.classList.remove('show');
+
+  const email = document.getElementById('accountEmail').value.trim();
+  const password = document.getElementById('accountPassword').value;
+
+  try {
+    if (accountMode === 'register') {
+      const fullName = document.getElementById('fullName').value.trim();
+      const birthDate = document.getElementById('birthDate').value;
+      const country = document.getElementById('regCountry').value;
+
+      const dob = new Date(birthDate + 'T00:00:00');
+      const today = new Date();
+
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+
+      if (monthDiff < 0 ||
+          (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+
+      if (!Number.isFinite(dob.getTime()) || age < 18) {
+        throw new Error('You must be at least 18 years old to register.');
+      }
+
+      if (!termsCheck.checked) {
+        throw new Error('Please accept the terms to continue.');
+      }
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: 'https://tswanelo2007.github.io/Africa-connect/',
+          data: {
+            full_name: fullName,
+            birth_date: birthDate,
+            country: country
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      document.getElementById('verificationEmail').textContent = email;
+      document.getElementById('verificationPanel').hidden = false;
+      accountForm.hidden = true;
+      document.querySelector('.auth-tabs').hidden = true;
+
+      authMessage.classList.remove('show');
+
+    } else {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      welcome.hidden = true;
       authMessage.classList.remove('show');
     }
-  }else{
-    authMessage.textContent='Sign-in screen preview. Secure login and account lookup are not connected yet.';
+
+  } catch (error) {
+    authMessage.textContent = error.message;
     authMessage.classList.add('show');
+  } finally {
+    accountSubmit.disabled = false;
   }
 });
-document.getElementById('backToSignIn').addEventListener('click',()=>{
-  document.getElementById('verificationPanel').hidden=true;
-  accountForm.hidden=false;
-  document.querySelector('.auth-tabs').hidden=false;
+
+document.getElementById('backToSignIn').addEventListener('click', () => {
+  document.getElementById('verificationPanel').hidden = true;
+  accountForm.hidden = false;
+  document.querySelector('.auth-tabs').hidden = false;
   setAccountMode('signin');
 });
+
+(async () => {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    welcome.hidden = true;
+  }
+})();
+
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
   document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.classList.contains('nav-btn')&&b.dataset.go===name));
